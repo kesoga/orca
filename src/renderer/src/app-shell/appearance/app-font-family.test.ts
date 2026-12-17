@@ -3,14 +3,8 @@ import { buildAppFontFamily } from './app-font-family'
 
 describe('buildAppFontFamily', () => {
   it('leaves a keyword bare and lists each fallback the setting does not name', () => {
-    expect(buildAppFontFamily('')).toBe(
-      '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    )
-    expect(buildAppFontFamily('segoe ui')).toBe(
-      '"segoe ui", "Geist", -apple-system, BlinkMacSystemFont, sans-serif'
-    )
-    expect(buildAppFontFamily('system-ui')).toBe(
-      'system-ui, "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    )
+    expect(buildAppFontFamily('')).toBe('"KaiTi", "STKaiti", "楷体", serif')
+    expect(buildAppFontFamily('stkaiti')).toBe('"stkaiti", "KaiTi", "楷体", serif')
+    expect(buildAppFontFamily('system-ui')).toBe('system-ui, "KaiTi", "STKaiti", "楷体", serif')
   })
 })

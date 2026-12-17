@@ -8,13 +8,13 @@ const probe: ColorProbe = (value) => (/^#[0-9a-f]{3,6}$/i.test(value) ? hexToRgb
 // main.css's built-in values for the tokens the tab checks read.
 const BUILT_INS = {
   light: {
-    '--background': '#ffffff',
-    '--foreground': '#0a0a0a',
-    '--card': '#ffffff',
-    '--muted': '#f5f5f5',
-    '--muted-foreground': '#696969',
-    '--sidebar': '#fafafa',
-    '--worktree-sidebar': '#f5f5f5'
+    '--background': '#f7f3e8',
+    '--foreground': '#2b2118',
+    '--card': '#fbf8f0',
+    '--muted': '#efe8d8',
+    '--muted-foreground': '#6b5d4f',
+    '--sidebar': '#f3ede0',
+    '--worktree-sidebar': '#efe8d8'
   },
   dark: {
     '--background': '#0a0a0a',

@@ -9,7 +9,6 @@ import {
   resolveNativeChatFontSizes,
   type NativeChatAppearanceSettings
 } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
-import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { resolveConfiguredTerminalColors } from '../../../../../shared/terminal-themes/terminal-theme-selection'
 import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
@@ -96,8 +95,8 @@ function nativeChatUiFontSize(fontSize: number): number {
 export function usesNativeChatSystemFont(
   settings: Partial<GlobalSettings> | null | undefined
 ): boolean {
-  const appFont = settings?.appFontFamily?.trim() ?? ''
-  return !appFont || appFont.toLowerCase() === DEFAULT_APP_FONT_FAMILY.toLowerCase()
+  // Why: this fork's default interface font is KaiTi, which chat should follow too.
+  return !settings?.appFontFamily?.trim()
 }
 
 export type NativeChatAppearanceStyleSettings = Partial<GlobalSettings> & {

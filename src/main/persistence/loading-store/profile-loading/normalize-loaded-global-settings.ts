@@ -45,6 +45,7 @@ import { isTaskViewPresetId } from '../../../../shared/work-items/task-preset-qu
 import { normalizeAllowedUncHosts } from '../../../../shared/file-access/unc-host'
 import { normalizePausedAccounts } from '../../../../shared/settings/paused-accounts'
 import { normalizeWorkspaceDirHistory } from '../../../../shared/worktree/paths/orca-workspace-layout'
+import { migrateUpstreamDefaultAppFontFamily } from '../../../../shared/app-lifecycle/appearance/app-font-family'
 
 export function normalizeLoadedGlobalSettings(
   parsed: PersistedState,
@@ -114,6 +115,7 @@ export function normalizeLoadedGlobalSettings(
       },
       defaults.settings
     ),
+    appFontFamily: migrateUpstreamDefaultAppFontFamily(parsed.settings?.appFontFamily),
     defaultTuiAgent: normalizeDefaultTuiAgent(parsed.settings?.defaultTuiAgent),
     defaultWorktreeHostId: normalizeDefaultWorktreeHostId(parsed.settings?.defaultWorktreeHostId),
     agentDefaultSurface: normalizeAgentDefaultSurface(parsed.settings?.agentDefaultSurface),
