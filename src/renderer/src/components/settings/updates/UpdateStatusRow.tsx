@@ -45,6 +45,13 @@ function lineCopy(line: UpdateStatusLine, t: Translate, intlLocale: string): Lin
       return { full: t('settings.about.status.checking', 'Checking…') }
     case 'up-to-date':
       return { full: t('settings.about.status.upToDate', 'Up to date') }
+    case 'custom-build-disabled':
+      return {
+        full: t(
+          'settings.about.status.customBuildDisabled',
+          'Auto-updates disabled in this custom build'
+        )
+      }
     case 'release-not-ready':
       return { full: t('updates.releaseNotReady.title', 'No update yet') }
     case 'held':

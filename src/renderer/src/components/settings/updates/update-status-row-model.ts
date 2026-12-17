@@ -5,6 +5,7 @@ export type UpdateStatusLine =
   | { kind: 'none' }
   | { kind: 'checking' }
   | { kind: 'up-to-date' }
+  | { kind: 'custom-build-disabled' }
   | { kind: 'release-not-ready' }
   | { kind: 'held'; version: string; availableAt: number }
   | { kind: 'held-ready'; version: string }
@@ -129,6 +130,14 @@ function getPrimaryModel(
         notesVersion: null
       }
     case 'not-available': {
+      if (status.customBuildDisabled) {
+        return {
+          line: { kind: 'custom-build-disabled' },
+          action: act('check'),
+          details: null,
+          notesVersion: null
+        }
+      }
       if (status.unsupportedSystemUpdate) {
         return {
           line: { kind: 'unsupported-system' },

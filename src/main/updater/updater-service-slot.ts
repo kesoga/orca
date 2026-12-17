@@ -23,7 +23,9 @@ export function setStartupUpdateInstallInProgress(active: boolean): void {
 export const loadUpdaterService = memoizeSuccessfulLoad(() => import('./updater-service'))
 
 export function getLoadedUpdateStatus(): UpdateStatus {
-  return registered ? registered.getUpdateStatus() : { state: 'idle' }
+  return registered
+    ? registered.getUpdateStatus()
+    : { state: 'not-available', customBuildDisabled: true }
 }
 
 export function isQuittingForUpdate(): boolean {

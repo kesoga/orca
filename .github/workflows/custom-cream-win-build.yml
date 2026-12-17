@@ -1,0 +1,143 @@
+name: Custom Cream KaiTi Windows Build
+
+on:
+  push:
+    branches:
+      - cream-kaiti-theme
+      - kesoga/cream-kaiti-theme
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: custom-cream-win-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      ORCA_BACKGROUND_LAUNCH: '1'
+      JOBS: max
+      NODE_OPTIONS: --max-old-space-size=4096
+      TrackFileAccess: 'false'
+
+    steps:
+      - name: Enable parallel Windows checkout
+        shell: bash
+        run: git config --global checkout.workers 0
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Ensure Rust toolchain for Windows native helpers
+        shell: bash
+        run: |
+          if ! command -v cargo >/dev/null 2>&1; then
+            rustup toolchain install stable --profile minimal
+            rustup default stable
+          fi
+          cargo --version
+          rustc --version
+
+      - name: Setup pnpm
+        uses: pnpm/setup@v2
+        with:
+          install: false
+
+      - name: Setup Node.js
+        id: setup-node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Resolve electron-builder download versions
+        id: eb-versions
+        shell: bash
+        run: node -p "const d = require('./package.json').devDependencies; 'versions=electron' + d.electron + '-builder' + d['electron-builder']" >> "$GITHUB_OUTPUT"
+
+      - name: Cache electron-builder downloads
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~\AppData\Local\electron\Cache
+            ~\AppData\Local\electron-builder\Cache
+          key: electron-builder-win-x64-${{ steps.eb-versions.outputs.versions }}
+          restore-keys: |
+            electron-builder-win-x64-
+            electron-builder-win-
+
+      - name: Prune stale Electron downloads
+        shell: bash
+        run: if [ -f config/scripts/electron-installation/prune-electron-download-cache.mjs ]; then node config/scripts/electron-installation/prune-electron-download-cache.mjs; fi
+
+      - name: Install dependencies (Windows)
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 15
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Build internal packages
+        shell: bash
+        run: |
+          if [ -d node_modules/bun ]; then
+            pnpm rebuild bun
+          fi
+          pnpm run --if-present build:packages
+
+      - name: Prepare Windows Electron native runtime
+        uses: ./.github/actions/prepare-native-runtime
+        with:
+          native-runtime: electron
+          node-version: ${{ steps.setup-node.outputs.node-version }}
+
+      - name: Install mobile dependencies
+        uses: ./.github/actions/install-mobile-dependencies
+
+      - name: Build release assets
+        shell: bash
+        run: pnpm run build:release
+
+      - name: Package unsigned Windows x64 installer
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 30
+          max_attempts: 2
+          retry_wait_seconds: 30
+          command: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; pnpm exec electron-builder --config config/electron-builder.config.cjs --win --publish never
+        env:
+          ORCA_BUILD_COMMIT: ${{ github.sha }}
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          ORCA_WINDOWS_SIGNING_PROVIDER: unsigned
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Verify installer output
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = 'dist/orca-windows-setup.exe'
+          if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
+            throw "Missing installer output: $installer"
+          }
+          $item = Get-Item -LiteralPath $installer
+          if ($item.Length -le 0) {
+            throw "Installer file is empty: $installer"
+          }
+          $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
+          Write-Host "Built installer: $($item.FullName) ($($item.Length) bytes, SHA256=$hash)"
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: orca-cream-kaiti-windows-installer
+          path: dist/orca-windows-setup.exe
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

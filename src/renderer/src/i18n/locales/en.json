@@ -2980,6 +2980,7 @@
       "status": {
         "checking": "Checking…",
         "upToDate": "Up to date",
+        "customBuildDisabled": "Auto-updates disabled in this custom build",
         "heldUntil": "{{version}} on hold until {{date}}",
         "heldNarrow": "{{version}} held · {{date}}",
         "available": "{{version}} available",

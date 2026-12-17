@@ -54,6 +54,12 @@ describe('getUpdateStatusRowModel', () => {
     expect(row({ state: 'idle' })).toEqual(['none', 'check', false, null])
     expect(row({ state: 'checking' })).toEqual(['checking', 'check', true, null])
     expect(row({ state: 'not-available' })).toEqual(['up-to-date', 'check', false, null])
+    expect(row({ state: 'not-available', customBuildDisabled: true })).toEqual([
+      'custom-build-disabled',
+      'check',
+      false,
+      null
+    ])
     expect(row({ state: 'available', version: '9.9.9', changelog: null })).toEqual([
       'available',
       'download',
