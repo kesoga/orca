@@ -22,7 +22,7 @@ describe('nativeTitleBarOptions', () => {
   it('uses the overlay on Linux so buttons follow the system button layout', () => {
     expect(nativeTitleBarOptions('linux', false, false)).toEqual({
       titleBarStyle: 'hidden',
-      titleBarOverlay: { color: '#efe8d8', symbolColor: '#2b2118', height: 35 }
+      titleBarOverlay: { color: '#eee7d7', symbolColor: '#14110e', height: 35 }
     })
     expect(usesNativeTitleBarOverlay('linux', false)).toBe(true)
   })
@@ -36,8 +36,8 @@ describe('nativeTitleBarOptions', () => {
 describe('titleBarOverlayOptions', () => {
   it('clears the 1 CSS px bottom hairline across zoom levels and uses built-in frame defaults', () => {
     expect(titleBarOverlayOptions(false, 1.2)).toEqual({
-      color: '#efe8d8',
-      symbolColor: '#2b2118',
+      color: '#eee7d7',
+      symbolColor: '#14110e',
       height: 42
     })
     expect(titleBarOverlayOptions(true, 1)).toEqual({
@@ -86,7 +86,7 @@ describe('titleBarOverlayOptions', () => {
       })
     ).toEqual({
       color: '#302040',
-      symbolColor: '#2b2118',
+      symbolColor: '#14110e',
       height: 35
     })
   })

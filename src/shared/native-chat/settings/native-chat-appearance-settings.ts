@@ -82,14 +82,19 @@ export function nativeChatShowsCiResultLines(
 
 export const MIN_NATIVE_CHAT_FONT_SIZE = 12
 export const MAX_NATIVE_CHAT_FONT_SIZE = 28
-export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 13
+export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 17
 export const MIN_NATIVE_CHAT_CODE_FONT_SIZE = 10
 export const MAX_NATIVE_CHAT_CODE_FONT_SIZE = 24
-export const DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 12
-export const DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.5
+export const DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 14
+export const DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.6
 export const MIN_NATIVE_CHAT_LINE_HEIGHT = 1.2
 export const MAX_NATIVE_CHAT_LINE_HEIGHT = 2.2
 export const DEFAULT_NATIVE_CHAT_CONTRAST = 100
+
+// 兼容旧版或上游默认值，确保已有用户配置加载时平滑迁移到楷体大字号与宽松行高。
+const UPSTREAM_DEFAULT_NATIVE_CHAT_FONT_SIZES = new Set([13, 14])
+const UPSTREAM_DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 12
+const UPSTREAM_DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.5
 
 const APPEARANCE_SETTING_KEYS = new Set([
   'fontFamily',
@@ -163,6 +168,34 @@ export function normalizeNativeChatAppearanceSettings(
   return Object.keys(normalized).length ? normalized : undefined
 }
 
+export function migrateUpstreamDefaultNativeChatAppearance(
+  value: unknown
+): NativeChatAppearanceSettings | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return undefined
+  }
+  const next: Record<string, unknown> = { ...value }
+  if (
+    typeof next.fontSize === 'number' &&
+    UPSTREAM_DEFAULT_NATIVE_CHAT_FONT_SIZES.has(Math.round(next.fontSize))
+  ) {
+    delete next.fontSize
+  }
+  if (
+    typeof next.codeFontSize === 'number' &&
+    Math.round(next.codeFontSize) === UPSTREAM_DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE
+  ) {
+    delete next.codeFontSize
+  }
+  if (
+    typeof next.lineHeight === 'number' &&
+    Math.round(next.lineHeight * 100) / 100 === UPSTREAM_DEFAULT_NATIVE_CHAT_LINE_HEIGHT
+  ) {
+    delete next.lineHeight
+  }
+  return normalizeNativeChatAppearanceSettings(next)
+}
+
 export function resolveNativeChatAppearanceSettings(
   value: unknown
 ): Required<NativeChatAppearanceSettings> {
@@ -196,7 +229,7 @@ export function resolveNativeChatFontSizes(
   return {
     fontSize,
     codeFontSize,
-    lineHeightPx: Math.round((fontSize * 20) / DEFAULT_NATIVE_CHAT_FONT_SIZE),
+    lineHeightPx: Math.round(fontSize * DEFAULT_NATIVE_CHAT_LINE_HEIGHT),
     matching
   }
 }

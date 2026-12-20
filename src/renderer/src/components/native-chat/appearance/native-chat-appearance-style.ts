@@ -87,9 +87,9 @@ export function nativeChatColumnWidthBucket(width: number | null | undefined): n
 const NATIVE_CHAT_SYSTEM_FONT_FAMILY =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
 
-/** Labels, icons and spacing keep their 14px size at the 13px default; elsewhere they stay in 12–20. */
+/** Labels, icons and spacing follow 16px at the 17px default; elsewhere they stay in 13–20. */
 function nativeChatUiFontSize(fontSize: number): number {
-  return fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE ? 14 : Math.max(12, Math.min(20, fontSize))
+  return fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE ? 16 : Math.max(13, Math.min(20, fontSize))
 }
 
 export function usesNativeChatSystemFont(
@@ -146,11 +146,14 @@ export function selectNativeChatAppearanceSettings(
   }
 }
 
-/** Body text mix: 88% at 100; 50 and 150 keep their earlier ends. */
+/** Body text mix: 96% in light cream mode for high ink contrast, 88% in dark mode. */
 export function nativeChatContrastMix(contrast: number, light: boolean): number {
   const value = Number.isFinite(contrast) ? Math.min(150, Math.max(50, contrast)) : 100
-  const lowest = light ? 64 : 56
-  return value < 100 ? 88 - ((100 - value) * (88 - lowest)) / 50 : 88 + ((value - 100) * 12) / 50
+  const base = light ? 96 : 88
+  const lowest = light ? 72 : 56
+  return value < 100
+    ? base - ((100 - value) * (base - lowest)) / 50
+    : base + ((value - 100) * (100 - base)) / 50
 }
 
 /** Chat surfaces in the terminal's colors; the app theme already paints them under Match Terminal. */
@@ -266,7 +269,7 @@ export function nativeChatAppearanceStyle(
     '--chat-content-max-width': width === 'full' ? '100%' : width === 'wide' ? '60rem' : '46rem',
     '--chat-inline-code-ratio': `${codeFontSize / fontSize}em`,
     '--chat-estimated-line-height':
-      ((22 * fontSize) / DEFAULT_NATIVE_CHAT_FONT_SIZE) * (proseLineHeightPx / lineHeightPx),
+      Math.round(fontSize * DEFAULT_NATIVE_CHAT_LINE_HEIGHT) * (proseLineHeightPx / lineHeightPx),
     '--chat-estimated-chars-per-line': Math.max(
       1,
       Math.floor((((96 * columnWidthPx) / 736) * 14) / fontSize)

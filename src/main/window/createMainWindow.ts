@@ -138,7 +138,7 @@ export function createMainWindow(
     autoHideMenuBar: true,
     ...fullWindowChromeOptions(
       windowMaterial,
-      nativeTheme.shouldUseDarkColors ? '#0a0a0a' : '#f7f3e8',
+      nativeTheme.shouldUseDarkColors ? '#0a0a0a' : '#faf6ec',
       nativeTheme.shouldUseDarkColors,
       linuxTilingWindowMode
     ),

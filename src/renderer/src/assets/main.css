@@ -40,16 +40,25 @@
 
 /* Not inline: the chat root rescales these, so utilities must read the variables. */
 @theme {
-  --text-2xs: 0.6875rem;
-  --text-2xs--line-height: calc(1 / 0.6875);
-  --text-3xs: 0.625rem;
-  --text-3xs--line-height: calc(0.875 / 0.625);
-  --text-settings-detail: 0.78125rem;
-  --text-settings-detail--line-height: 1.35;
-  --text-settings-heading: 0.9375rem;
+  /* 楷体笔画较细，整体字阶上调 2px，让侧栏、标签、按钮、设置与弹窗保持清晰舒适。 */
+  --text-3xs: 0.75rem;
+  --text-3xs--line-height: calc(1 / 0.75);
+  --text-2xs: 0.8125rem;
+  --text-2xs--line-height: calc(1.125 / 0.8125);
+  --text-xs: 0.875rem;
+  --text-xs--line-height: calc(1.25 / 0.875);
+  --text-settings-detail: 0.90625rem;
+  --text-settings-detail--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-settings-heading: 1.0625rem;
   --text-settings-heading--line-height: 1.4;
-  --text-chat-code: 0.75rem;
-  --text-chat-code--line-height: calc(1 / 0.75);
+  --text-base: 1.125rem;
+  --text-base--line-height: calc(1.625 / 1.125);
+  --text-lg: 1.25rem;
+  --text-lg--line-height: calc(1.75 / 1.25);
+  --text-chat-code: 0.875rem;
+  --text-chat-code--line-height: calc(1.25 / 0.875);
 }
 
 @theme inline {
@@ -293,15 +302,15 @@
 }
 
 :root {
-  --workspace-tab-row-height: 32px;
+  --workspace-tab-row-height: 34px;
   --card-gutter: 6px;
   --pane-card-gap: 6px;
   --tab-strip-gap: 6px;
   --tab-strip-inset: 6px;
-  --pill-height: 26px;
-  --split-tab-strip-height: 36px;
+  --pill-height: 28px;
+  --split-tab-strip-height: 38px;
   --strip-unfocused-actions-opacity: 0.6;
-  --pane-card-header-height: 24px;
+  --pane-card-header-height: 26px;
   /* How far a split divider's invisible grab area reaches past its visible line. */
   --divider-grab-reach: 7px;
   --divider-hover-delay: 200ms;
@@ -337,60 +346,60 @@
   --orca-security-ring: #a1a1a1;
   --orca-security-floating-surface: rgba(255, 255, 255, 0.82);
   --orca-security-dialog-surface: rgba(255, 255, 255, 0.96);
-  --background: #f7f3e8;
-  --editor-surface: #f7f3e8;
-  --foreground: #2b2118;
+  --background: #faf6ec;
+  --editor-surface: #faf6ec;
+  --foreground: #14110e;
   --chat-canvas-mix: 0%;
-  --chat-foreground-mix: 88%;
-  --chat-strong-mix: 98%;
+  --chat-foreground-mix: 96%;
+  --chat-strong-mix: 100%;
   --chat-faint-mix: 100%;
-  --chat-hint-mix: 72%;
-  --chat-user-mix: 4%;
-  --chat-user-border-mix: 7%;
-  --chat-code-mix: 2%;
+  --chat-hint-mix: 82%;
+  --chat-user-mix: 5%;
+  --chat-user-border-mix: 12%;
+  --chat-code-mix: 3%;
   --chat-code-base: var(--chat-canvas);
-  --chat-inline-code-mix: 4%;
+  --chat-inline-code-mix: 5%;
   --chat-inline-code-base: var(--chat-canvas);
-  --chat-inline-code-border-mix: 9%;
+  --chat-inline-code-border-mix: 14%;
   --chat-composer-mix: 0%;
   --chat-composer-base: var(--chat-canvas);
-  --chat-composer-border-mix: 11%;
+  --chat-composer-border-mix: 16%;
   --chat-selection-mix: 30%;
   --chat-content-max-width: 46rem;
   /* Why: unitless so each markdown surface multiplies it by its own font size; zoom keeps characters per line. */
   --markdown-reading-measure-em: 60;
-  --card: #fbf8f0;
-  --card-foreground: #2b2118;
+  --card: #fffdf7;
+  --card-foreground: #14110e;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   /* Why: Discord's mention chip tint and label, paired for contrast in both themes. */
   --discord-mention: rgb(88 101 242 / 0.12);
   --discord-mention-foreground: #4752c4;
-  --popover: #fbf8f0;
-  --popover-foreground: #2b2118;
+  --popover: #fffdf7;
+  --popover-foreground: #14110e;
   /* Glass tints for menus and dialogs; a plugin theme replaces both with its --popover. */
-  --floating-surface: rgba(251, 248, 240, 0.86);
-  --dialog-surface: color-mix(in srgb, var(--background) 96%, transparent);
+  --floating-surface: rgba(255, 253, 247, 0.92);
+  --dialog-surface: color-mix(in srgb, var(--background) 97%, transparent);
   /* Opaque rich-content popovers (Popover tone="panel"); an app theme replaces it with its --popover. */
-  --panel-surface: #fbf8f0;
+  --panel-surface: #fffdf7;
   /* Built-in floating outlines and menu separators; app themes override via --floating-border / --menu-separator. */
-  --floating-border-default: rgb(74 52 28 / 0.16);
-  --panel-border-default: rgb(74 52 28 / 0.24);
-  --menu-border-default: rgb(74 52 28 / 0.09);
-  --menu-separator-default: rgb(74 52 28 / 0.09);
-  --primary: #3b2e22;
-  --primary-foreground: #fbf8f0;
-  --secondary: #efe8d8;
-  --secondary-foreground: #3b2e22;
-  --muted: #efe8d8;
-  --muted-foreground: #6b5d4f;
+  --floating-border-default: rgb(45 34 22 / 0.22);
+  --panel-border-default: rgb(45 34 22 / 0.3);
+  --menu-border-default: rgb(45 34 22 / 0.16);
+  --menu-separator-default: rgb(45 34 22 / 0.14);
+  --primary: #1a1612;
+  --primary-foreground: #fffdf7;
+  --secondary: #eee7d7;
+  --secondary-foreground: #1a1612;
+  --muted: #eee7d7;
+  --muted-foreground: #4a4138;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 70%, transparent);
-  --accent: #ede5d3;
-  --accent-foreground: #3b2e22;
-  --border: #e4dac6;
-  --input: #e0d5bf;
-  --ring: #b5a68c;
+  --accent: #e6decb;
+  --accent-foreground: #1a1612;
+  --border: #d4c7b0;
+  --input: #cabca2;
+  --ring: #8c7a60;
   --terminal-pane-locate: var(--color-blue-600);
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-yellow. */
@@ -421,28 +430,28 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  --worktree-sidebar: #efe8d8;
-  --worktree-sidebar-foreground: #2b2118;
-  --worktree-sidebar-accent: #e5dcc8;
-  --worktree-sidebar-accent-foreground: #3b2e22;
-  --worktree-sidebar-border: #e0d5bf;
-  --worktree-sidebar-section-divider: #d3c6ac;
-  --worktree-sidebar-ring: #b5a68c;
+  --worktree-sidebar: #eee7d7;
+  --worktree-sidebar-foreground: #14110e;
+  --worktree-sidebar-accent: #e3dac6;
+  --worktree-sidebar-accent-foreground: #1a1612;
+  --worktree-sidebar-border: #cabca2;
+  --worktree-sidebar-section-divider: #baa98c;
+  --worktree-sidebar-ring: #8c7a60;
   /* Popped-out sidebar marker rows: foreground mix percentages keeping name >= 4.5:1 and secondary >= 3:1. */
-  --window-marker-name-mix: 58%;
-  --window-marker-secondary-mix: 50%;
-  --window-marker-hover-name-mix: 90%;
-  --window-marker-hover-secondary-mix: 76%;
-  --window-marker-hover-bg-mix: 4.5%;
+  --window-marker-name-mix: 68%;
+  --window-marker-secondary-mix: 58%;
+  --window-marker-hover-name-mix: 95%;
+  --window-marker-hover-secondary-mix: 82%;
+  --window-marker-hover-bg-mix: 5%;
   --sidebar-seam-border: none;
-  --sidebar: #f3ede0;
-  --sidebar-foreground: #2b2118;
-  --sidebar-primary: #3b2e22;
-  --sidebar-primary-foreground: #fbf8f0;
-  --sidebar-accent: #eae2d0;
-  --sidebar-accent-foreground: #3b2e22;
-  --sidebar-border: #e4dac6;
-  --sidebar-ring: #b5a68c;
+  --sidebar: #f4efe2;
+  --sidebar-foreground: #14110e;
+  --sidebar-primary: #1a1612;
+  --sidebar-primary-foreground: #fffdf7;
+  --sidebar-accent: #e8e0ce;
+  --sidebar-accent-foreground: #1a1612;
+  --sidebar-border: #d4c7b0;
+  --sidebar-ring: #8c7a60;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -453,16 +462,16 @@
   --terminal-pane-title-on-dark-separator: rgb(255 255 255 / 0.06);
   --terminal-pane-title-on-dark-border: rgb(255 255 255 / 0.08);
   --terminal-pane-title-on-dark-border-active: rgb(255 255 255 / 0.26);
-  --terminal-pane-title-on-light-fg: rgb(43 33 24 / 0.59);
-  --terminal-pane-title-on-light-active-fg: rgb(43 33 24 / 0.6);
-  --terminal-pane-title-on-light-input-fg: rgb(43 33 24 / 0.82);
-  --terminal-pane-title-on-light-placeholder: rgb(43 33 24 / 0.34);
-  --terminal-pane-title-on-light-button-fg: rgb(43 33 24 / 0.5);
-  --terminal-pane-title-on-light-button-hover-fg: rgb(43 33 24);
-  --terminal-pane-title-on-light-input-bg: rgb(43 33 24 / 0.05);
-  --terminal-pane-title-on-light-separator: rgb(43 33 24 / 0.1);
-  --terminal-pane-title-on-light-border: rgb(43 33 24 / 0.18);
-  --terminal-pane-title-on-light-border-active: rgb(43 33 24 / 0.45);
+  --terminal-pane-title-on-light-fg: rgb(20 17 14 / 0.72);
+  --terminal-pane-title-on-light-active-fg: rgb(20 17 14 / 0.85);
+  --terminal-pane-title-on-light-input-fg: rgb(20 17 14 / 0.92);
+  --terminal-pane-title-on-light-placeholder: rgb(20 17 14 / 0.48);
+  --terminal-pane-title-on-light-button-fg: rgb(20 17 14 / 0.68);
+  --terminal-pane-title-on-light-button-hover-fg: rgb(20 17 14);
+  --terminal-pane-title-on-light-input-bg: rgb(20 17 14 / 0.06);
+  --terminal-pane-title-on-light-separator: rgb(20 17 14 / 0.14);
+  --terminal-pane-title-on-light-border: rgb(20 17 14 / 0.24);
+  --terminal-pane-title-on-light-border-active: rgb(20 17 14 / 0.52);
   --git-graph-ref: #007acc;
   --git-graph-remote-ref: #b66dff;
   --git-graph-base-ref: #ea5c00;
@@ -475,8 +484,8 @@
   --markdown-search-match: #facc15;
   --markdown-search-match-active: #fb923c;
   /* Split dividers must clear 3:1 against --card even before hover; --border is too faint. */
-  --split-divider: #8a7e6c;
-  --split-divider-hover: #74695a;
+  --split-divider: #7b6e5b;
+  --split-divider-hover: #5e5344;
   --split-divider-hover-line-mix: 85%;
   --split-divider-hover-band-mix: 6%;
   /* `--tab-bar` and `--tab-inactive` are set only by themes; keep in sync with PLUGIN_APP_THEME_CSS_FALLBACKS. */
@@ -508,7 +517,7 @@
     var(--tab-active) var(--pill-active-unfocused-mix),
     var(--strip-bg-unfocused-group)
   );
-  --strip-border: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --strip-border: color-mix(in srgb, var(--foreground) 12%, transparent);
 }
 
 .light {
@@ -975,7 +984,7 @@ body[data-modal-overlay-open] [data-toasts-raised] [data-sonner-toaster] {
   height: 2rem;
   padding: 0 0.75rem;
   border-radius: calc(var(--radius) - 2px);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   background: var(--primary);
   color: var(--primary-foreground);
@@ -1058,18 +1067,18 @@ body[data-modal-overlay-open]
 /* Full-window image viewer: translucent theme-adaptive scrim and frosted dock surfaces, with a
    fixed mark blue that stays visible on any picture and matches exported annotations. */
 :root {
-  --media-scrim: rgb(240 233 218 / 0.72);
-  --media-canvas: #f3ede0;
-  --media-canvas-foreground: #2b2118;
-  --media-surface: rgb(251 248 240 / 0.88);
-  --media-surface-hover: rgb(239 232 216 / 0.96);
-  --media-surface-border: rgb(74 52 28 / 0.12);
+  --media-scrim: rgb(238 231 215 / 0.72);
+  --media-canvas: #f4efe2;
+  --media-canvas-foreground: #14110e;
+  --media-surface: rgb(255 253 247 / 0.92);
+  --media-surface-hover: rgb(238 231 215 / 0.96);
+  --media-surface-border: rgb(45 34 22 / 0.18);
   --media-note-ring: #1d4ed8;
-  --media-paper: #fbf8f0;
-  --media-paper-foreground: #2b2118;
-  --media-paper-muted: #6b5d4f;
-  --media-paper-border: #e4dac6;
-  --media-paper-hover: #f3ede0;
+  --media-paper: #fffdf7;
+  --media-paper-foreground: #14110e;
+  --media-paper-muted: #4a4138;
+  --media-paper-border: #d4c7b0;
+  --media-paper-hover: #f4efe2;
 }
 
 .dark {
@@ -1281,9 +1290,34 @@ body[data-modal-overlay-open]
     /* Why: mobile browser chrome changes the visible viewport while open. */
     height: 100dvh;
     font-family: var(--app-font-family, 'KaiTi', 'STKaiti', '楷体', serif);
+    font-size: var(--text-sm);
+    font-weight: 500;
     letter-spacing: 0.01em;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 浅色米白底上给细笔画楷体加极轻描边让笔画更实，同时避开终端、编辑器、代码与粗体标题。 */
+  :root:not(.dark) body {
+    -webkit-text-stroke: 0.22px currentColor;
+    paint-order: stroke fill;
+  }
+
+  :root:not(.dark)
+    :is(
+      code,
+      pre,
+      .font-mono,
+      .xterm,
+      .monaco-editor,
+      .editor-typography-surface,
+      strong,
+      b,
+      .font-semibold,
+      .font-bold
+    ) {
+    -webkit-text-stroke: 0;
   }
 
   /* macOS opt-in: native smoothing draws heavier code glyphs than the app-wide grayscale. */
@@ -2827,16 +2861,16 @@ html.native-shell .app-layout {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 24px;
+  height: 26px;
   max-width: min(280px, 32vw);
   margin-left: 2px;
   margin-right: 4px;
   padding: 0 6px;
   border-radius: 4px;
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 26px;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
@@ -4350,8 +4384,8 @@ html.native-shell .app-layout {
 
 .settings-view-shell > :not(aside) [data-slot='select-trigger'],
 .settings-view-shell > :not(aside) button[role='combobox'] {
-  min-height: 28px;
-  height: 28px;
+  min-height: 32px;
+  height: 32px;
 }
 
 .settings-view-shell > :not(aside) [data-settings-row]:not(:has([data-settings-row])) {
@@ -4753,7 +4787,7 @@ details[open]::details-content {
 
 .sidebar-header {
   padding: 12px 16px 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -4783,7 +4817,7 @@ details[open]::details-content {
 }
 
 .worktree-branch {
-  font-size: 13px;
+  font-size: 15px;
   font-family: inherit;
   color: var(--foreground);
   white-space: nowrap;
@@ -4792,7 +4826,7 @@ details[open]::details-content {
 }
 
 .worktree-path {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted-foreground);
   white-space: nowrap;
   overflow: hidden;
@@ -4836,7 +4870,7 @@ details[open]::details-content {
   border: 1px solid var(--border);
   color: var(--foreground);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   padding: 8px 24px;
   border-radius: 6px;
   cursor: pointer;
@@ -4848,7 +4882,7 @@ details[open]::details-content {
 }
 
 .landing-hint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 
@@ -5827,7 +5861,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   font-weight: 600;
   color: var(--foreground);
@@ -5856,13 +5890,13 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   justify-content: center;
   min-width: 28px;
   padding: 4px 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted-foreground);
   border: none;
   background: transparent;
   cursor: pointer;
-  height: 24px;
+  height: 26px;
   transition:
     background-color 100ms ease,
     color 100ms ease;
@@ -5900,8 +5934,8 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   padding-left: 8px;
   border-left: 2px solid color-mix(in srgb, #e7b10a 35%, transparent);
   color: var(--muted-foreground);
-  font-size: 12.5px;
-  line-height: 1.35;
+  font-size: 14.5px;
+  line-height: 1.4;
 }
 
 .orca-diff-comment-quote-text {
@@ -5913,8 +5947,8 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 }
 
 .orca-diff-comment-body {
-  font-size: 13.5px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--foreground);
   white-space: pre-wrap;
   word-break: break-word;
@@ -5946,7 +5980,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 }
 
 .orca-diff-comment-popover-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -5966,8 +6000,8 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   background: var(--background);
   color: var(--foreground);
   font-family: inherit;
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
   outline: none;
   transition:
     border-color 150ms ease,

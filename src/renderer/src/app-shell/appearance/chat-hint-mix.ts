@@ -3,7 +3,7 @@ import { contrastRatio, mix, type Rgba } from '../../../../shared/color/rgba-con
 
 export const CHAT_HINT_MIX_TOKEN = '--chat-hint-mix'
 // Keep in sync with --chat-hint-mix in main.css, which these searches reproduce for Orca's own colors.
-const CHAT_HINT_MIX = { light: 72, dark: 67 } as const
+const CHAT_HINT_MIX = { light: 82, dark: 67 } as const
 // Keep in sync with --chat-composer-mix in main.css.
 const COMPOSER_MIX = { light: 0, dark: 4 } as const
 // Keep in sync with --chat-faint-mix in main.css; a chat's own appearance paints these too.

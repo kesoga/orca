@@ -145,13 +145,13 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 11px with tighter horizontal padding for equal-width paired buttons in narrow sidebars.
         'xs-tight': "h-6 gap-1 rounded-md px-1 text-2xs [&_svg:not([class*='size-'])]:size-3",
-        // `xs` at 13px with a 6px radius, for the one action in a 36px browser notice bar.
-        'xs-notice': 'h-6 gap-1 rounded-sm px-2.5 text-[13px]',
-        // `sm` at 13px/600, for primary and ghost action buttons inside toast cards.
-        'sm-notice': 'h-8 gap-1.5 rounded-[9px] px-3 text-[13px] font-semibold',
+        // `xs` at 15px with a 6px radius, for the one action in a 36px browser notice bar.
+        'xs-notice': 'h-7 gap-1 rounded-sm px-2.5 text-[15px]',
+        // `sm` at 15px/600, for primary and ghost action buttons inside toast cards.
+        'sm-notice': 'h-8 gap-1.5 rounded-[9px] px-3 text-[15px] font-semibold',
         // `xs` trimmed to its text, for an action inside a 32px status line.
         'xs-compact':
-          "h-5 gap-1 rounded-md px-1.5 py-0.5 text-xs [&_svg:not([class*='size-'])]:size-3",
+          "h-6 gap-1 rounded-md px-1.5 py-0.5 text-xs [&_svg:not([class*='size-'])]:size-3",
         // A `link` inside a sentence: no box of its own, so it wraps with the text and lines up with its edge.
         inlineText:
           "h-auto gap-1 rounded-sm p-0 align-baseline text-xs [&_svg:not([class*='size-'])]:size-3",
@@ -175,7 +175,7 @@ const buttonVariants = cva(
         'send-notes-sm': 'h-6 gap-1.5 rounded-md px-2.5 text-xs font-medium has-[>svg]:px-2.5',
         menu: 'h-8 gap-2 px-2 py-1.5 text-xs leading-5',
         // A launch-menu row's label segment, matching DropdownMenuItem's `launch` rows.
-        'menu-launch': 'h-9 gap-2 px-2 text-[13px] leading-4',
+        'menu-launch': 'h-9 gap-2 px-2 text-[15px] leading-5',
         lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
         icon: 'size-9',
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
@@ -192,13 +192,13 @@ const buttonVariants = cva(
         'strip-pill':
           "h-pill gap-1.5 rounded-md px-2 text-xs font-medium [&_svg:not([class*='size-'])]:size-3",
         'strip-icon': "h-pill w-pill rounded-md [&_svg:not([class*='size-'])]:size-3.5",
-        chip: "h-4 gap-0.5 rounded px-0.5 text-[10px] leading-none has-[>svg]:px-0.5 [&_svg:not([class*='size-'])]:size-2.5",
+        chip: "h-5 gap-0.5 rounded px-1 text-[12px] leading-none has-[>svg]:px-1 [&_svg:not([class*='size-'])]:size-2.5",
         // A sidebar card details-row chip (e.g. inline child toggle): `chip`'s height with 6px horizontal padding and 4px gap.
         'chip-padded':
-          "h-4 gap-1 rounded px-1.5 text-[10px] leading-none has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-2.5",
+          "h-5 gap-1 rounded px-1.5 text-[12px] leading-none has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-2.5",
         // A fill-free sidebar card details-row chip (agent mark stack): `chip-padded`'s height and gap, flush with the row's left edge.
         'chip-flush':
-          "h-4 gap-1 rounded px-0 text-[10px] leading-none has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-2.5"
+          "h-5 gap-1 rounded px-0 text-[12px] leading-none has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-2.5"
       }
     },
     defaultVariants: {
